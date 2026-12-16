@@ -33,8 +33,8 @@ import sys
 source = Path(sys.argv[1])
 config_path = source / "utils/config.h"
 config = config_path.read_text()
-old_config = "#if (defined(_WIN32))\\n#undef HAVE_UTSNAME"
-new_config = "#if (defined(_WIN32) || defined(__WIIU__))\\n#undef HAVE_UTSNAME"
+old_config = "#if (defined(_WIN32))"
+new_config = "#if (defined(_WIN32) || defined(__WIIU__))"
 if new_config not in config:
     if old_config not in config:
         raise SystemExit("Could not locate NetSurf HAVE_UTSNAME platform guard")
@@ -42,7 +42,7 @@ if new_config not in config:
 
 log_path = source / "utils/log.c"
 log = log_path.read_text()
-marker = "static FILE *logfile;\\n"
+marker = "static FILE *logfile;"
 shim = """static FILE *logfile;
 
 #if defined(__WIIU__) && !defined(HAVE_UTSNAME)
