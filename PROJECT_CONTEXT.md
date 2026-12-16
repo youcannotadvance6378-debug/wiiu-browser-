@@ -17,6 +17,12 @@
 - GamePad: controles, navegación, teclado virtual y/o panel auxiliar; diseño pendiente de prototipo.
 - Red: HTTP y HTTPS mediante una pila y TLS que realmente compilen para PowerPC/Wii U.
 
+## Estado de arquitectura (2026-12-16)
+- Véase [ARCHITECTURE.md](ARCHITECTURE.md) para el estudio de alternativas y fases de portado.
+- Frontera recomendada: frontend NetSurf framebuffer/LibNSFB con proveedor Wii U por implementar; SDL2 vs GX2 sigue pendiente de prototipo y prueba de TV/DRC.
+- El port experimental netsurf-wii compila con tecnologías específicas de Wii (libogc/SDL 1.2/DOL) y solo es referencia; no es una base binaria para Aroma/WUT.
+- Este análisis solo se hizo contra el repositorio remoto. Sin terminal accesible no se verificó el checkout, toolchain, paquetes ni se generó código/compilación.
+
 ## Límites conocidos
 - NetSurf no es Chromium/Gecko.
 - No debe prometerse compatibilidad completa con sitios modernos, aplicaciones web complejas o JavaScript moderno.
