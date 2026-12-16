@@ -16,8 +16,7 @@ clone_at() {
   if [[ ! -d "$dir/.git" ]]; then
     git clone "https://github.com/NetSurf-browser/$name.git" "$dir"
   fi
-  git -C "$dir" fetch --depth 1 origin "$revision"
-  git -C "$dir" checkout --detach FETCH_HEAD
+  git -C "$dir" checkout --detach "$revision"
 }
 
 # Pin the NetSurf library set to the revisions used by the experimental Wii
