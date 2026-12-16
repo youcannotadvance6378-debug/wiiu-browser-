@@ -2,7 +2,7 @@ diff --git a/src/plot.h b/src/plot.h
 index db60ea9..wiiu000 100644
 --- a/src/plot.h
 +++ b/src/plot.h
-@@ -24,7 +24,11 @@
+@@ -24,5 +24,8 @@
   * \note This utterly ignores PDP endianess
   */
  #undef NSFB_BE_BYTE_ORDER
