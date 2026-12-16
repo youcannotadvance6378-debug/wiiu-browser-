@@ -1,0 +1,34 @@
+diff --git a/utils/config.h b/utils/config.h
+index 0000000..wiiu001 100644
+--- a/utils/config.h
++++ b/utils/config.h
+@@ -86,7 +86,7 @@
+ #define HAVE_UTSNAME
+-#if (defined(_WIN32))
++#if (defined(_WIN32) || defined(__WIIU__))
+ #undef HAVE_UTSNAME
+ #endif
+ 
+diff --git a/utils/log.c b/utils/log.c
+index 0000000..wiiu002 100644
+--- a/utils/log.c
++++ b/utils/log.c
+@@ -39,6 +39,18 @@
+ /** The stream to which logging is sent */
+ static FILE *logfile;
+ 
++#if defined(__WIIU__) && !defined(HAVE_UTSNAME)
++/* WUT does not expose POSIX uname(); provide stable platform info for logs. */
++int uname(struct utsname *info)
++{
++	snprintf(info->sysname, sizeof(info->sysname), "Wii U");
++	snprintf(info->nodename, sizeof(info->nodename), "Nintendo Wii U");
++	snprintf(info->release, sizeof(info->release), "WUT");
++	snprintf(info->version, sizeof(info->version), "homebrew");
++	snprintf(info->machine, sizeof(info->machine), "PowerPC");
++	return 0;
++}
++#endif
++
+ /**
+  * Subtract the `struct timeval' values X and Y
