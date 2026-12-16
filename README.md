@@ -15,6 +15,9 @@ Crear un navegador homebrew para Wii U con salida en TV y controles/interfaz ada
 - SDL2 u otra capa de entrada/ventana, únicamente después de validar su integración real con WUT/GX2 y la pantalla del GamePad.
 - Transporte HTTP/HTTPS mediante bibliotecas compatibles con PowerPC/Wii U, tras verificar dependencias y TLS.
 
+## Arquitectura y documentos de coordinación
+- [ARCHITECTURE.md](ARCHITECTURE.md): alternativas gráficas, diseño dual-screen y etapas de portado.
+
 ## Documentos de coordinación
 - [AGENTS.md](AGENTS.md): instrucciones de trabajo para Codex.
 - [PROJECT_CONTEXT.md](PROJECT_CONTEXT.md): contexto técnico consolidado.
