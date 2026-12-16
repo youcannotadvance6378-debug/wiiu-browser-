@@ -1,50 +1,33 @@
-# Wii U Browser
+# NetSurf Wii U
 
-> Experimental lightweight web browser for Wii U, designed to display console-friendly pages and reduce ads and unnecessary content. Homebrew project in development.
+Proyecto experimental para desarrollar un navegador web nativo para **Nintendo Wii U**, utilizando **NetSurf** como motor de renderizado y **WUT/devkitPro** como base de desarrollo.
 
-The goal is to make a small set of useful web experiences more practical on the Wii U GamePad by keeping the interface simple and avoiding unnecessary page weight. This is a homebrew project and an early prototype, not a replacement for a modern desktop browser.
+> Estado: fase inicial de preparación del entorno. No hay todavía una compilación funcional confirmada ni un RPX probado en consola.
 
-## Project goals
+## Objetivo
+Crear un navegador homebrew para Wii U con salida en TV y controles/interfaz adaptados al GamePad. La compatibilidad con sitios web modernos estará limitada por las capacidades del motor, las bibliotecas disponibles y el hardware de la consola.
 
-- Build a native Wii U application with a GamePad-friendly interface.
-- Explore a deliberately small, memory-conscious way to display useful web content.
-- Offer a mobile-style User-Agent where it helps sites return simpler layouts.
-- Support optional page simplification through a proxy running on the user's own computer or local network.
-- Document AdGuard DNS as a network-level option for blocking many ad and tracking domains.
+## Plataforma y herramientas previstas
+- Nintendo Wii U física con Aroma para las pruebas.
+- WSL2 Ubuntu en Windows como entorno de desarrollo.
+- devkitPro/devkitPPC y WUT para generar ejecutables Wii U (RPX).
+- NetSurf y sus componentes compatibles (por ejemplo Hubbub, LibCSS y LibDOM), sujetos a auditoría de portabilidad.
+- SDL2 u otra capa de entrada/ventana, únicamente después de validar su integración real con WUT/GX2 y la pantalla del GamePad.
+- Transporte HTTP/HTTPS mediante bibliotecas compatibles con PowerPC/Wii U, tras verificar dependencias y TLS.
 
-## Important limitations
+## Documentos de coordinación
+- [AGENTS.md](AGENTS.md): instrucciones de trabajo para Codex.
+- [PROJECT_CONTEXT.md](PROJECT_CONTEXT.md): contexto técnico consolidado.
+- [PROGRESS.md](PROGRESS.md): estado actual y tareas siguientes.
+- [DECISIONS.md](DECISIONS.md): decisiones y justificaciones.
+- [CHANGELOG.md](CHANGELOG.md): historial de cambios.
 
-Changing the User-Agent only changes how a website responds. It does not add modern HTML, CSS, JavaScript, TLS, or media support to the Wii U.
+## Principios
+1. Primero conseguir un RPX mínimo compilable con WUT.
+2. Validar cada dependencia en la plataforma antes de incorporarla.
+3. Avanzar por fases pequeñas y mantener una compilación reproducible.
+4. Probar en hardware real; no confundir compilación con funcionamiento en consola.
+5. No prometer compatibilidad con aplicaciones web actuales: NetSurf no es Chromium y su soporte de JavaScript/estándares modernos es limitado.
 
-AdGuard DNS is configured on the Wii U network connection or router, not embedded as a DNS service in this app. DNS filtering can prevent requests to many known ad and tracking domains, but it cannot block every ad or guarantee lower memory use. Some ads are served from the same domain as the page content.
-
-A general-purpose modern browser engine is far beyond the scope of a small Wii U homebrew project. The initial target should be a lightweight client for simple pages and selected services, with a local simplification proxy as an optional experiment. A proxy may see browsing requests, so it should be self-hosted and used only with services the user trusts.
-
-## Development status
-
-This repository is at the project-definition stage. No browser implementation or installable Wii U build is available yet.
-
-## Planned milestones
-
-1. Set up a Wii U homebrew project using devkitPro and WUT, then build a minimal launchable app.
-2. Create a responsive two-screen/GamePad-first interface with URL entry, navigation, and readable text.
-3. Prototype fetching and displaying a deliberately limited subset of web content.
-4. Add a configurable mobile-style User-Agent and report when a site cannot be rendered.
-5. Evaluate an optional self-hosted page simplification proxy for sites that are too heavy for the console.
-6. Document AdGuard DNS setup as a separate network configuration option.
-
-Milestones are exploratory and may change as hardware and library constraints become clear.
-
-## Building
-
-Development requires the devkitPro Wii U toolchain. Follow the official [devkitPro getting started guide](https://devkitpro.org/wiki/Getting_Started), then install the Wii U development packages as described by [WUT](https://github.com/devkitPro/wut). The WUT repository documents the `wiiu-dev` package group.
-
-Build instructions will be added when the first application scaffold is committed.
-
-## Contributing
-
-Please open an issue before starting a large feature so its feasibility and scope can be discussed. Small documentation fixes and focused experiments are welcome.
-
-## License
-
-No license has been selected yet. Until one is added, all rights are reserved by default; do not assume the code can be redistributed or modified.
+## Primera tarea para Codex
+Lee todos los documentos de coordinación, inspecciona el repositorio y el entorno. Verifica el estado real de devkitPro/WUT y SDL2. Después presenta un diagnóstico breve y comienza por preparar un proyecto WUT mínimo que genere un RPX, sin integrar todavía todo NetSurf. Actualiza los archivos de memoria compartida al terminar.
