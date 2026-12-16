@@ -15,7 +15,6 @@ clone_at() {
   local name="$1" revision="$2" dir="$WORK/$1"
   if [[ ! -d "$dir/.git" ]]; then
     git clone "https://github.com/NetSurf-browser/$name.git" "$dir"
-  fi
   git -C "$dir" checkout --detach "$revision"
 }
 
@@ -44,8 +43,6 @@ for library in \
   libwapcaplet libparserutils libhubbub libdom libcss \
   libnsgif libnsbmp libnsutils libnspsl libnslog libsvgtiny libnsfb; do
   echo "==> Cross-building $library for $HOST_TRIPLET"
-  if [[ "$library" == "libdom" ]]; then
-  fi
   make -C "$WORK/$library" install \
     NSSHARED="$NSSHARED" \
     HOST="$HOST_TRIPLET" BUILD="$BUILD_TRIPLET" \
