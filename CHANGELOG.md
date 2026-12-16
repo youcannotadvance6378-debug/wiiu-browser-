@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-12-16 — Primeras dependencias NetSurf para Wii U
+- Añadido un script reproducible para compilar doce bibliotecas de soporte con `powerpc-eabi`.
+- Añadido un parche de endianidad para LibNSFB en newlib/Wii U.
+- GitHub Actions compiló y publicó `netsurf-support-libraries-powerpc-eabi` (ejecución 49925161280).
+- El resultado no incluye aún el frontend ejecutable ni integra el renderizado en el RPX.
+
+
 ## 2026-12-16 — Validación del prototipo en Wii U física
 - El usuario confirma que el homebrew de prueba arranca en una Wii U física y que la interfaz táctil funciona.
 - Se actualizó el estado para separar este hito de la integración de NetSurf, que sigue pendiente.
