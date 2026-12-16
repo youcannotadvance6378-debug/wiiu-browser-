@@ -26,12 +26,43 @@ elif ! grep -q 'defined(__WIIU__))' "$SOURCE/utils/config.h"; then
   exit 1
 fi
 
-if git -C "$SOURCE" apply --check "$ROOT/netsurf/patches/netsurf-wiiu-uname.patch" 2>/dev/null; then
-  git -C "$SOURCE" apply "$ROOT/netsurf/patches/netsurf-wiiu-uname.patch"
-elif ! grep -q 'WUT does not expose POSIX uname' "$SOURCE/utils/log.c"; then
-  echo "Could not apply the Wii U uname compatibility patch" >&2
-  exit 1
-fi
+python3 - "$SOURCE" <<'PY'
+from pathlib import Path
+import sys
+
+source = Path(sys.argv[1])
+config_path = source / "utils/config.h"
+config = config_path.read_text()
+old_config = "#if (defined(_WIN32))\\n#undef HAVE_UTSNAME"
+new_config = "#if (defined(_WIN32) || defined(__WIIU__))\\n#undef HAVE_UTSNAME"
+if new_config not in config:
+    if old_config not in config:
+        raise SystemExit("Could not locate NetSurf HAVE_UTSNAME platform guard")
+    config_path.write_text(config.replace(old_config, new_config, 1))
+
+log_path = source / "utils/log.c"
+log = log_path.read_text()
+marker = "static FILE *logfile;\\n"
+shim = """static FILE *logfile;
+
+#if defined(__WIIU__) && !defined(HAVE_UTSNAME)
+/* WUT does not expose POSIX uname(); provide stable platform info for logs. */
+int uname(struct utsname *info)
+{
+    snprintf(info->sysname, sizeof(info->sysname), "Wii U");
+    snprintf(info->nodename, sizeof(info->nodename), "Nintendo Wii U");
+    snprintf(info->release, sizeof(info->release), "WUT");
+    snprintf(info->version, sizeof(info->version), "homebrew");
+    snprintf(info->machine, sizeof(info->machine), "PowerPC");
+    return 0;
+}
+#endif
+"""
+if "WUT does not expose POSIX uname" not in log:
+    if marker not in log:
+        raise SystemExit("Could not locate NetSurf log initialization for uname shim")
+    log_path.write_text(log.replace(marker, shim, 1))
+PY
 
 export PKG_CONFIG_LIBDIR="$PREFIX/lib/pkgconfig:$DEVKITPRO/portlibs/ppc/lib/pkgconfig:$DEVKITPRO/portlibs/wiiu/lib/pkgconfig"
 export PKG_CONFIG_PATH="$PKG_CONFIG_LIBDIR"
