@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-16 — Cambio de licencia
+- Cambiada la licencia raíz de GPLv3 a GNU GPL versión 2 únicamente (`GPL-2.0-only`); reemplazado el texto completo de `LICENSE` y documentado el identificador en README.
+
+
 ## 2026-12-16 — Investigación del ecosistema
 - Añadido `RESEARCH.md` con fuentes y evaluación de navegadores existentes, Android-WiiU, Linux Wii U, Chromium NX, motores alternativos y DNS filtrado.
 - Aclarado que Android-WiiU es un companion para PC, no un port Android para Wii U.
