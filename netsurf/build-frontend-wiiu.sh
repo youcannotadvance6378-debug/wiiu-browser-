@@ -1,0 +1,49 @@
+#!/usr/bin/env bash
+# Experimental cross-build of the upstream NetSurf framebuffer frontend.
+# This validates whether the selected frontend can compile for Wii U; it is
+# not yet an RPX and does not provide the SDL2/GX2 input/output bridge.
+set -euo pipefail
+
+ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+WORK="${NETSURF_WORK:-$ROOT/build/netsurf-workspace}"
+PREFIX="${NETSURF_PREFIX:-$WORK/inst-powerpc-eabi}"
+SOURCE="$WORK/netsurf"
+REVISION=a471a0d44274ec57fee5e5f30ae59fbd2ad02656
+BUILD_TRIPLET="$(gcc -dumpmachine)"
+HOST_TRIPLET=powerpc-eabi
+NSSHARED="$WORK/buildsystem"
+
+if [[ ! -d "$SOURCE/.git" ]]; then
+  git clone https://github.com/NetSurf-browser/netsurf.git "$SOURCE"
+fi
+git -C "$SOURCE" checkout --detach "$REVISION"
+
+export PKG_CONFIG_LIBDIR="$PREFIX/lib/pkgconfig:$DEVKITPRO/portlibs/ppc/lib/pkgconfig:$DEVKITPRO/portlibs/wiiu/lib/pkgconfig"
+export PKG_CONFIG_PATH="$PKG_CONFIG_LIBDIR"
+export CFLAGS="-O2 -I$PREFIX/include -I$DEVKITPRO/portlibs/ppc/include -I$DEVKITPRO/portlibs/wiiu/include"
+export LDFLAGS="-L$PREFIX/lib -L$DEVKITPRO/portlibs/ppc/lib -L$DEVKITPRO/portlibs/wiiu/lib"
+
+cat > "$SOURCE/Makefile.config" <<'CONFIG'
+override NETSURF_USE_DUKTAPE := NO
+override NETSURF_USE_SANITIZER := NO
+override NETSURF_FB_FONTLIB := internal
+override NETSURF_USE_NSSVG := YES
+override NETSURF_USE_BMP := YES
+override NETSURF_USE_GIF := YES
+override NETSURF_USE_PNG := NO
+override NETSURF_USE_JPEG := NO
+override NETSURF_USE_WEBP := NO
+override NETSURF_USE_MNG := NO
+CONFIG
+
+make -C "$SOURCE" \
+  TARGET=framebuffer \
+  HOST="$BUILD_TRIPLET" BUILD="$BUILD_TRIPLET" \
+  CC="$HOST_TRIPLET-gcc" BUILD_CC=gcc \
+  PKG_CONFIG="$HOST_TRIPLET-pkg-config" \
+  NSSHARED="$NSSHARED" \
+  NETSURF_FB_FONTLIB=internal \
+  NETSURF_FB_RESPATH="$SOURCE/frontends/framebuffer/res" \
+  -j2
+
+file "$SOURCE/nsfb"
