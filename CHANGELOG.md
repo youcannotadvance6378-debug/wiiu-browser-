@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-12-16 — Análisis de arquitectura
+- Añadido `ARCHITECTURE.md` con una ruta de portado incremental: WUT/RPX, frontend NetSurf framebuffer, LibNSFB y proveedor gráfico Wii U por validar.
+- Comparadas las opciones SDL2, proveedor GX2 directo y frontend propio; queda pendiente un prototipo de superficie dual-screen.
+- Documentada la diferencia entre el homebrew experimental netsurf-wii (Wii/DOL/libogc) y el objetivo de este repositorio (Wii U/RPX/WUT).
+- Añadidas notas de gestión de memoria, entrada TV/GamePad, JavaScript, DNS filtrado, TLS y etapas de validación.
+- No se añadió código porque esta sesión no tuvo acceso a terminal ni checkout local para verificar un scaffold compilable.
+
 ## 2026-12-16 — Documentación inicial de coordinación
 - Se crea la memoria compartida del proyecto para ChatGPT y Codex.
 - Se documentan objetivo, decisiones, estado conocido y tareas pendientes.
