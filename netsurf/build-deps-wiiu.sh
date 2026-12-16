@@ -15,6 +15,7 @@ clone_at() {
   local name="$1" revision="$2" dir="$WORK/$1"
   if [[ ! -d "$dir/.git" ]]; then
     git clone "https://github.com/NetSurf-browser/$name.git" "$dir"
+  fi
   git -C "$dir" checkout --detach "$revision"
 }
 
