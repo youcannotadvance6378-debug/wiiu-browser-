@@ -45,7 +45,7 @@ for library in \
   libnsgif libnsbmp libnsutils libnspsl libnslog libsvgtiny libnsfb; do
   echo "==> Cross-building $library for $HOST_TRIPLET"
   if [[ "$library" == "libdom" ]]; then
-    printf "WITH_EXPAT_BINDING := no\\n" > "$WORK/libdom/Makefile.config.override"
+    echo 'WITH_EXPAT_BINDING := no' > "$WORK/libdom/Makefile.config.override"
   fi
   make -C "$WORK/$library" install \
     NSSHARED="$NSSHARED" \
