@@ -26,6 +26,13 @@ elif ! grep -q 'defined(__WIIU__))' "$SOURCE/utils/config.h"; then
   exit 1
 fi
 
+if git -C "$SOURCE" apply --check "$ROOT/netsurf/patches/netsurf-wiiu-uname.patch" 2>/dev/null; then
+  git -C "$SOURCE" apply "$ROOT/netsurf/patches/netsurf-wiiu-uname.patch"
+elif ! grep -q 'WUT does not expose POSIX uname' "$SOURCE/utils/log.c"; then
+  echo "Could not apply the Wii U uname compatibility patch" >&2
+  exit 1
+fi
+
 export PKG_CONFIG_LIBDIR="$PREFIX/lib/pkgconfig:$DEVKITPRO/portlibs/ppc/lib/pkgconfig:$DEVKITPRO/portlibs/wiiu/lib/pkgconfig"
 export PKG_CONFIG_PATH="$PKG_CONFIG_LIBDIR"
 export CFLAGS="-O2 -D__WIIU__ -DNO_IPV6 -I$PREFIX/include -I$DEVKITPRO/wut/include -I$DEVKITPRO/portlibs/ppc/include -I$DEVKITPRO/portlibs/wiiu/include"
