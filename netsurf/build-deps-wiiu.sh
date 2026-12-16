@@ -35,17 +35,16 @@ clone_at libnslog bedff2146270
 clone_at libsvgtiny 073283b29dd8
 clone_at libnsfb b701cdce7241
 
-export PKG_CONFIG_LIBDIR="$PREFIX/lib/pkgconfig"
-export PKG_CONFIG_PATH="$PREFIX/lib/pkgconfig"
+export PKG_CONFIG_LIBDIR="$PREFIX/lib/pkgconfig:$DEVKITPRO/portlibs/ppc/lib/pkgconfig:$DEVKITPRO/portlibs/wiiu/lib/pkgconfig"
+export PKG_CONFIG_PATH="$PREFIX/lib/pkgconfig:$DEVKITPRO/portlibs/ppc/lib/pkgconfig:$DEVKITPRO/portlibs/wiiu/lib/pkgconfig"
 export CFLAGS="-O2 -I$PREFIX/include"
-export LDFLAGS="-L$PREFIX/lib"
+export LDFLAGS="-L$PREFIX/lib -L$DEVKITPRO/portlibs/ppc/lib -L$DEVKITPRO/portlibs/wiiu/lib"
 
 for library in \
   libwapcaplet libparserutils libhubbub libdom libcss \
   libnsgif libnsbmp libnsutils libnspsl libnslog libsvgtiny libnsfb; do
   echo "==> Cross-building $library for $HOST_TRIPLET"
   if [[ "$library" == "libdom" ]]; then
-    echo 'WITH_EXPAT_BINDING := no' > "$WORK/libdom/Makefile.config.override"
   fi
   make -C "$WORK/$library" install \
     NSSHARED="$NSSHARED" \
