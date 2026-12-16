@@ -44,17 +44,49 @@ if new_config not in config:
         raise SystemExit("Could not locate NetSurf HAVE_UTSNAME platform guard")
     config_path.write_text(config.replace(old_config, new_config, 1))
 
+old_fs = """#define HAVE_DIRFD
+#define HAVE_UNLINKAT
+#define HAVE_FSTATAT
+#if (defined(_WIN32) || defined(__riscos__) || defined(__HAIKU__) || defined(__BEOS__) || defined(__amigaos4__) || defined(__AMIGA__) || defined(__MINT__))
+#undef HAVE_DIRFD
+#undef HAVE_UNLINKAT
+#undef HAVE_FSTATAT
+#endif"""
+new_fs = """#define HAVE_DIRFD
+#define HAVE_UNLINKAT
+#define HAVE_FSTATAT
+#if (defined(_WIN32) || defined(__riscos__) || defined(__HAIKU__) || defined(__BEOS__) || defined(__amigaos4__) || defined(__AMIGA__) || defined(__MINT__) || defined(__WIIU__))
+#undef HAVE_DIRFD
+#undef HAVE_UNLINKAT
+#undef HAVE_FSTATAT
+#endif"""
+if new_fs not in config:
+    if old_fs not in config:
+        raise SystemExit("Could not locate NetSurf *at syscall feature guard")
+    config = config.replace(old_fs, new_fs, 1)
+
+old_regex = """#define HAVE_REGEX
+#if (defined(__serenity__))"""
+new_regex = """#define HAVE_REGEX
+#if (defined(__serenity__) || defined(__WIIU__))"""
+if new_regex not in config:
+    if old_regex not in config:
+        raise SystemExit("Could not locate NetSurf regex feature guard")
+    config = config.replace(old_regex, new_regex, 1)
+config_path.write_text(config)
+
 PY
 
 export PKG_CONFIG_LIBDIR="$PREFIX/lib/pkgconfig:$DEVKITPRO/portlibs/ppc/lib/pkgconfig:$DEVKITPRO/portlibs/wiiu/lib/pkgconfig"
 export PKG_CONFIG_PATH="$PKG_CONFIG_LIBDIR"
 export CFLAGS="-O2 -D__WIIU__ -DNO_IPV6 -I$PREFIX/include -I$DEVKITPRO/wut/include -I$DEVKITPRO/portlibs/ppc/include -I$DEVKITPRO/portlibs/wiiu/include"
-export LDFLAGS="-L$PREFIX/lib -L$DEVKITPRO/wut/lib -L$DEVKITPRO/portlibs/ppc/lib -L$DEVKITPRO/portlibs/wiiu/lib -lwut -lm"
+export LDFLAGS="-L$PREFIX/lib -L$DEVKITPRO/wut/lib -L$DEVKITPRO/portlibs/ppc/lib -L$DEVKITPRO/portlibs/wiiu/lib -lwut -lbrotlidec -lm"
 
 cat > "$SOURCE/Makefile.config" <<'CONFIG'
 override NETSURF_USE_DUKTAPE := NO
 override NETSURF_USE_SANITIZER := NO
 override NETSURF_USE_UTF8PROC := NO
+override NETSURF_USE_LIBICONV_PLUG := NO
 override NETSURF_FB_FONTLIB := internal
 override NETSURF_USE_NSSVG := YES
 override NETSURF_USE_BMP := YES
