@@ -58,3 +58,8 @@ GitHub es el punto común de documentación. ChatGPT y Codex no comparten autom�
 7. Diseñar e implementar una interfaz dual-screen.
 8. Auditar y portar NetSurf y sus dependencias de forma incremental.
 9. Añadir red/TLS y funciones de navegador tras pruebas de compatibilidad.
+
+## Avance de integración (2026-12-16)
+- GitHub Actions compiló doce bibliotecas de soporte de NetSurf para `powerpc-eabi`; véase la ejecución [49925161280](https://github.com/youcannotadvance6378-debug/wiiu-browser-/actions/runs/49925161280) y su artefacto.
+- LibNSFB lleva un parche local mínimo que detecta el objetivo PowerPC big-endian sin usar `<endian.h>` de glibc.
+- Esto no significa que el motor o el frontend estén integrados: el RPX actual sigue siendo un prototipo de interfaz con páginas locales. El siguiente paso es fijar una revisión de NetSurf compatible y compilar/enlazar el frontend framebuffer; luego hace falta un backend de salida/entrada Wii U.
