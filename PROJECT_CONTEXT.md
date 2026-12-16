@@ -8,20 +8,20 @@
 - Pruebas objetivo: consola Wii U física con Aroma; no vWii ni Cemu como destino principal.
 - El usuario trabaja desde Windows y WSL2 Ubuntu y prefiere instrucciones en español, paso a paso y con comandos verificables.
 
-## Arquitectura objetivo (propuesta, no implementación confirmada)
+## Arquitectura objetivo (NetSurf pendiente; prototipo de interfaz ya implementado)
 - WUT/devkitPPC para binario Wii U RPX.
 - NetSurf como motor HTML/CSS.
 - Investigar portabilidad de Hubbub, LibCSS, LibDOM y demás dependencias.
 - Investigar backend de dibujo y eventos: WUT/GX2 y/o SDL2, sin asumir que SDL2 ofrece automáticamente integración dual-screen.
 - TV: área principal de visualización web.
-- GamePad: controles, navegación, teclado virtual y/o panel auxiliar; diseño pendiente de prototipo.
+- El prototipo SDL2 de interfaz ya arranca en Wii U física y su entrada táctil fue confirmada por el usuario; el detalle de cada pantalla/acción debe documentarse.
 - Red: HTTP y HTTPS mediante una pila y TLS que realmente compilen para PowerPC/Wii U.
 
 ## Estado de arquitectura (2026-12-16)
 - Véase [ARCHITECTURE.md](ARCHITECTURE.md) para el estudio de alternativas y fases de portado.\n- Véase [RESEARCH.md](RESEARCH.md) para el navegador oficial/homebrew, proyectos de Linux/Android y sus límites; incluye fuentes verificadas a fecha de revisión.
-- Frontera recomendada: frontend NetSurf framebuffer/LibNSFB con proveedor Wii U por implementar; SDL2 vs GX2 sigue pendiente de prototipo y prueba de TV/DRC.
+- Frontera recomendada para integrar NetSurf: frontend framebuffer/LibNSFB o adaptación equivalente. El prototipo SDL2/WUT ya se compiló según el registro y fue probado en hardware para arranque/táctil; sigue pendiente decidir cómo reutilizarlo y validar el render dual-screen de NetSurf.
 - El port experimental netsurf-wii compila con tecnologías específicas de Wii (libogc/SDL 1.2/DOL) y solo es referencia; no es una base binaria para Aroma/WUT.
-- Este análisis solo se hizo contra el repositorio remoto. Sin terminal accesible no se verificó el checkout, toolchain, paquetes ni se generó código/compilación.
+- En una sesión de análisis anterior no hubo terminal local accesible. Desde entonces, la memoria del proyecto registra una compilación RPX por GitHub Actions y el usuario confirmó arranque físico y entrada táctil.
 
 ## Límites conocidos
 - NetSurf no es Chromium/Gecko.
