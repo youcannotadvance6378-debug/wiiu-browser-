@@ -14,7 +14,7 @@ mkdir -p "$WORK" "$PREFIX"
 clone_at() {
   local name="$1" revision="$2" dir="$WORK/$1"
   if [[ ! -d "$dir/.git" ]]; then
-    git clone --filter=blob:none "https://github.com/NetSurf-browser/$name.git" "$dir"
+    git clone "https://github.com/NetSurf-browser/$name.git" "$dir"
   fi
   git -C "$dir" fetch --depth 1 origin "$revision"
   git -C "$dir" checkout --detach FETCH_HEAD
