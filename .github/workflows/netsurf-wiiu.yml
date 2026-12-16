@@ -1,0 +1,28 @@
+name: NetSurf support libraries (Wii U cross-build)
+on:
+  push:
+    paths:
+      - "netsurf/**"
+      - ".github/workflows/netsurf-wiiu.yml"
+  workflow_dispatch:
+jobs:
+  cross-build:
+    runs-on: ubuntu-latest
+    container: devkitpro/devkitppc:latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Wii U toolchain and host generators
+        run: |
+          dkp-pacman -Sy --needed --noconfirm wiiu-dev wiiu-sdl2
+          pacman -S --needed --noconfirm git make gcc flex bison pkgconf
+      - name: Cross-build NetSurf libraries
+        run: bash netsurf/build-deps-wiiu.sh
+      - name: Upload PowerPC libraries
+        uses: actions/upload-artifact@v4
+        with:
+          name: netsurf-support-libraries-powerpc-eabi
+          path: |
+            build/netsurf-workspace/inst-powerpc-eabi/include/**
+            build/netsurf-workspace/inst-powerpc-eabi/lib/**
+            build/netsurf-workspace/inst-powerpc-eabi/lib/pkgconfig/**
+          if-no-files-found: error
