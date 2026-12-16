@@ -32,6 +32,9 @@ Crear un navegador homebrew para Wii U con salida en TV y controles/interfaz ada
 - [DECISIONS.md](DECISIONS.md): decisiones y justificaciones.
 - [CHANGELOG.md](CHANGELOG.md): historial de cambios.
 
+## Licencia
+El proyecto se distribuye bajo GNU GPL versión 2 únicamente (**GPL-2.0-only**). Véase el texto completo en [LICENSE](LICENSE).
+
 ## Principios
 1. Primero conseguir un RPX mínimo compilable con WUT.
 2. Validar cada dependencia en la plataforma antes de incorporarla.
