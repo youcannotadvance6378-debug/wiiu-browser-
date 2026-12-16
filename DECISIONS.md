@@ -35,3 +35,7 @@ El port experimental netsurf-wii ofrece experiencia con NetSurf, framebuffer, cu
 ## D-009 — Licencia del repositorio
 **Estado:** elegida por el usuario.
 El repositorio usa GNU GPL versión 2 únicamente (`GPL-2.0-only`), no GPL-2.0-or-later. `LICENSE` contiene el texto íntegro de la licencia.
+
+## D-010 — Compilación de dependencias NetSurf
+**Estado:** comprobado en CI.
+Compilar las bibliotecas de soporte en un paso reproducible con WUT/devkitPPC y mantener sus revisiones fijadas. LibNSFB requiere detección explícita del endianness PowerPC porque el toolchain newlib no proporciona el encabezado glibc `<endian.h>`. La compilación exitosa de estas bibliotecas es solo una puerta previa; no acredita el frontend ni la integración gráfica.
