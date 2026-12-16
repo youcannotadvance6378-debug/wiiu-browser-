@@ -36,11 +36,13 @@ override NETSURF_USE_WEBP := NO
 override NETSURF_USE_MNG := NO
 CONFIG
 
+pkg-config --exists libcss || { echo "pkg-config cannot see libcss in $PKG_CONFIG_LIBDIR" >&2; exit 1; }
+
 make -C "$SOURCE" \
   TARGET=framebuffer \
   BUILD="$BUILD_TRIPLET" \
   CC="$HOST_TRIPLET-gcc" BUILD_CC=gcc \
-  PKG_CONFIG="$HOST_TRIPLET-pkg-config" \
+  PKG_CONFIG=pkg-config \
   NSSHARED="$NSSHARED" \
   NETSURF_FB_FONTLIB=internal \
   NETSURF_FB_RESPATH="$SOURCE/frontends/framebuffer/res" \
