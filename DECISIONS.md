@@ -17,9 +17,17 @@ Windows 11 + WSL2 Ubuntu + devkitPro/devkitPPC + WUT.
 Priorizar un ejecutable RPX mínimo con WUT antes de integrar el motor completo. Considerar WUHB solo en una fase posterior, cuando el empaquetado y los metadatos estén verificados.
 
 ## D-005 — Arquitectura gráfica y dual-screen
-**Estado:** por investigar.
-Se desea usar TV para la página y GamePad para controles/teclado. No se ha decidido todavía entre SDL2, GX2 directo u otra estrategia. Debe realizarse un prototipo mínimo antes de comprometer la arquitectura.
+**Estado:** pendiente de prototipo; frontera recomendada.
+Usar el frontend framebuffer de NetSurf/LibNSFB como límite entre el motor y el backend Wii U. Comparar un proveedor SDL2 y uno GX2, probar eventos e imágenes en TV y GamePad y medir uso de memoria antes de elegir. Como objetivo de UI, página principal en TV y controles/teclado en GamePad; evitar mantener dos superficies completas en memoria si no aportan valor. La decisión final requiere un RPX mínimo en hardware.
 
 ## D-006 — Red y HTTPS
 **Estado:** por investigar.
 Evaluar bibliotecas HTTP/TLS con soporte real para Wii U/PowerPC. No asumir que curl o mbedTLS compilan sin ajustes ni que el sistema proporciona automáticamente todas las funciones necesarias.
+
+## D-007 — DNS con filtrado
+**Estado:** investigar como opción de usuario, no requisito de arquitectura.
+AdGuard DNS puede bloquear parte de las solicitudes de publicidad y rastreo, reduciendo descargas y recursos en ciertos sitios. Su viabilidad depende de resolver nombres configurable desde la aplicación y de compatibilidad de Wii U. No equivale a bloqueo cosmético, no filtra necesariamente anuncios del mismo dominio y no debe cambiar la configuración global de red de la consola. Primero se medirá la ruta de DNS de WUT/fetcher y se expondrá una opción con fallback documentado solo si es fiable.
+
+## D-008 — Port de Wii como referencia
+**Estado:** aceptado como fuente de investigación, no como base binaria.
+El port experimental netsurf-wii ofrece experiencia con NetSurf, framebuffer, curl/TLS y límites de memoria, pero usa APIs y salida de Wii/libogc/SDL 1.2 y DOL. Reutilizar solo componentes portables después de revisar licencias y ABI; el ejecutable objetivo debe construirse con WUT para Wii U.
