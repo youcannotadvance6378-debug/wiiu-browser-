@@ -14,6 +14,8 @@
 - No se pudo inspeccionar el checkout ni entorno local: el proceso de terminal no pudo iniciarse y no había terminal adjunta. El README de contexto de Downloads tampoco se pudo leer en esta sesión.
 
 ## Cambios de esta sesión
+- Añadido `RESEARCH.md` con fuentes revisadas sobre el navegador integrado, NetSurf Wii/vWii, Android-WiiU (companion para PC, no Android en Wii U), Linux Wii U, Chromium NX y alternativas de motor/OS.
+- Actualizada la documentación compartida para indexar la investigación.
 - Añadido `ARCHITECTURE.md`: propuesta de pipeline WUT + NetSurf + LibNSFB, comparación SDL2/GX2, memoria, dual-screen, DNS/TLS y etapas con puertas de validación.
 - Se documenta como decisión provisional utilizar LibNSFB como frontera gráfica y validar SDL2 frente a GX2; aún no se fija el backend ni se afirma soporte dual-screen.
 - Se añadió investigación de WUT, NetSurf/LibNSFB y netsurf-wii con enlaces fuente en `ARCHITECTURE.md`.
