@@ -41,7 +41,7 @@ Añadir un proveedor que entregue una superficie de píxeles a NetSurf y copie/a
 
 ### B. SDL2 como prototipo temprano
 
-Puede reducir el trabajo de ventana/eventos y ayudar a validar el frontend existente, pero la disponibilidad de SDL2 en el toolchain no demuestra que el backend presente TV y GamePad como dos destinos independientes ni que gestione correctamente memoria/ciclo de vida de Aroma. Probar un RPX SDL2 mínimo antes de elegirlo. Si solo ofrece una superficie útil, puede seguir siendo una vía de entrada/teclado sin ser la salida dual-screen final.
+El prototipo SDL2 del proyecto ya se compiló a RPX según el registro y el usuario confirmó que arranca en Wii U física y que funciona la entrada táctil. Esto valida el camino básico de aplicación y touch; no demuestra todavía que el frontend de NetSurf renderice correctamente en TV y GamePad, ni resuelve memoria/ciclo de vida de Aroma. Reutilizar la base SDL2 en una prueba de integración del motor antes de decidir si la salida final necesita un proveedor GX2 propio.
 
 ### C. Renderer/ventana íntegramente propios
 
@@ -49,7 +49,7 @@ Integrar NetSurf core con un frontend propio y GX2 sin LibNSFB. Da control máxi
 
 ### Decisión provisional
 
-Usar LibNSFB como frontera gráfica y comparar un proveedor SDL2 de prototipo con un proveedor GX2. No fijar SDL2 ni asumir dual-screen antes de validar en Wii U. Mantener el render principal en una sola superficie. El espejo en GamePad será opcional y a menor resolución para limitar buffers duplicados.
+Usar el prototipo SDL2 ya probado como punto de integración inicial con LibNSFB; conservar GX2 como alternativa si el render del motor o la gestión dual-screen/memoria lo requieren. La prueba física confirma arranque y entrada táctil, pero el render dual-screen de NetSurf aún debe validarse. Mantener el render principal en una sola superficie. El espejo en GamePad será opcional y a menor resolución para limitar buffers duplicados.
 
 ## Interfaz y memoria
 
@@ -81,4 +81,4 @@ Cada puerta debe producir evidencia (comando, versión, salida y limitaciones) a
 
 ## Estado de este análisis
 
-El repositorio consultado contiene documentación, pero aún no contiene código del navegador. En esta sesión no se pudo abrir una terminal local ni leer la ruta adjunta de Downloads mediante las herramientas disponibles; por tanto no se confirmó el estado actual del checkout, toolchain o hardware, ni se compiló nada. Se actualizará esta arquitectura con el contenido del README de contexto cuando esté disponible en un medio legible por las herramientas.
+El repositorio ya contiene un prototipo de interfaz SDL2/RPX. Según el registro, compila en GitHub Actions; el usuario confirma que arranca en Wii U física y que el touch funciona. NetSurf todavía no está integrado, así que no hay aún navegación web que validar. La sesión no contó con terminal local; arquitectura del motor, red/TLS, render de páginas y memoria siguen pendientes de implementación y prueba.
