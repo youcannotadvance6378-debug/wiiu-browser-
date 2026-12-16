@@ -26,6 +26,7 @@ export LDFLAGS="-L$PREFIX/lib -L$DEVKITPRO/portlibs/ppc/lib -L$DEVKITPRO/portlib
 cat > "$SOURCE/Makefile.config" <<'CONFIG'
 override NETSURF_USE_DUKTAPE := NO
 override NETSURF_USE_SANITIZER := NO
+override NETSURF_USE_UTF8PROC := NO
 override NETSURF_FB_FONTLIB := internal
 override NETSURF_USE_NSSVG := YES
 override NETSURF_USE_BMP := YES
