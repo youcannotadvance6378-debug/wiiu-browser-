@@ -29,6 +29,7 @@ cd "$SOURCE"
   RANLIB="$HOST_TRIPLET-ranlib" \
   CFLAGS="-O2"
 make -C libcharset -j2 all install
+cp libcharset/include/localcharset.h include/localcharset.h
 make -C lib -j2 libiconv.la
 make -C include install
 make -C lib install
