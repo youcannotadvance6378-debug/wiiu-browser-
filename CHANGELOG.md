@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-16 — Investigación del ecosistema
+- Añadido `RESEARCH.md` con fuentes y evaluación de navegadores existentes, Android-WiiU, Linux Wii U, Chromium NX, motores alternativos y DNS filtrado.
+- Aclarado que Android-WiiU es un companion para PC, no un port Android para Wii U.
+
+
 ## 2026-12-16 — Análisis de arquitectura
 - Añadido `ARCHITECTURE.md` con una ruta de portado incremental: WUT/RPX, frontend NetSurf framebuffer, LibNSFB y proveedor gráfico Wii U por validar.
 - Comparadas las opciones SDL2, proveedor GX2 directo y frontend propio; queda pendiente un prototipo de superficie dual-screen.
