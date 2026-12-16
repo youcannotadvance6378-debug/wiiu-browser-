@@ -5,7 +5,8 @@
 ## Prototipo de interfaz (2026-12-16)
 - Añadidos `prototipo/` (SDL2: TV, GamePad, táctil, botones, teclado del sistema, páginas locales) y `.github/workflows/compilar.yml`.
 - Verificado: compila y dibuja en Linux con SDL2 2.30.0 (`gcc main.c $(pkg-config --cflags --libs sdl2)`).
-- Pendiente: confirmar la compilación Wii U en GitHub Actions y probar en hardware.
+- Compilación Wii U correcta en GitHub Actions (commit 863ca99, ejecución 49910047461).
+- Pendiente: probar en hardware.
 - La cabecera de `prototipo/main.c` es GPL-2.0-only; `LICENSE` sigue siendo GPLv3 (NetSurf es GPL-2.0-only: revisar antes de integrarlo).
 
 ## Estado general
