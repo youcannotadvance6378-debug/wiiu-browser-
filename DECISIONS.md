@@ -17,8 +17,8 @@ Windows 11 + WSL2 Ubuntu + devkitPro/devkitPPC + WUT.
 Priorizar un ejecutable RPX mínimo con WUT antes de integrar el motor completo. Considerar WUHB solo en una fase posterior, cuando el empaquetado y los metadatos estén verificados.
 
 ## D-005 — Arquitectura gráfica y dual-screen
-**Estado:** pendiente de prototipo; frontera recomendada.
-Usar el frontend framebuffer de NetSurf/LibNSFB como límite entre el motor y el backend Wii U. Comparar un proveedor SDL2 y uno GX2, probar eventos e imágenes en TV y GamePad y medir uso de memoria antes de elegir. Como objetivo de UI, página principal en TV y controles/teclado en GamePad; evitar mantener dos superficies completas en memoria si no aportan valor. La decisión final requiere un RPX mínimo en hardware.
+**Estado:** prototipo de interfaz parcialmente validado; integración del motor pendiente.
+Usar el frontend framebuffer de NetSurf/LibNSFB como límite entre el motor y el backend Wii U. El prototipo SDL2 ya compila a RPX y el usuario confirma arranque en hardware y entrada táctil; falta probar el render de NetSurf en TV y GamePad y medir memoria. Como objetivo de UI, página principal en TV y controles/teclado en GamePad; evitar mantener dos superficies completas en memoria si no aportan valor. La decisión final de backend gráfico requiere integración del motor en hardware.
 
 ## D-006 — Red y HTTPS
 **Estado:** por investigar.
