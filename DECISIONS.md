@@ -31,3 +31,7 @@ AdGuard DNS puede bloquear parte de las solicitudes de publicidad y rastreo, red
 ## D-008 — Port de Wii como referencia
 **Estado:** aceptado como fuente de investigación, no como base binaria.
 El port experimental netsurf-wii ofrece experiencia con NetSurf, framebuffer, curl/TLS y límites de memoria, pero usa APIs y salida de Wii/libogc/SDL 1.2 y DOL. Reutilizar solo componentes portables después de revisar licencias y ABI; el ejecutable objetivo debe construirse con WUT para Wii U.
+
+## D-009 — Licencia del repositorio
+**Estado:** elegida por el usuario.
+El repositorio usa GNU GPL versión 2 únicamente (`GPL-2.0-only`), no GPL-2.0-or-later. `LICENSE` contiene el texto íntegro de la licencia.
