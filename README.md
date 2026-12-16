@@ -18,6 +18,10 @@ Crear un navegador homebrew para Wii U con salida en TV y controles/interfaz ada
 ## Arquitectura y documentos de coordinación
 - [ARCHITECTURE.md](ARCHITECTURE.md): alternativas gráficas, diseño dual-screen y etapas de portado.
 
+## Arquitectura e investigación
+- [ARCHITECTURE.md](ARCHITECTURE.md): alternativas gráficas y fases de portado.
+- [RESEARCH.md](RESEARCH.md): navegador Wii U, proyectos relacionados y alternativas de sistema.
+
 ## Documentos de coordinación
 - [AGENTS.md](AGENTS.md): instrucciones de trabajo para Codex.
 - [PROJECT_CONTEXT.md](PROJECT_CONTEXT.md): contexto técnico consolidado.
