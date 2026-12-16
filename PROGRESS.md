@@ -21,6 +21,7 @@
 - No se pudo inspeccionar el checkout ni entorno local: el proceso de terminal no pudo iniciarse y no había terminal adjunta. El README de contexto de Downloads tampoco se pudo leer en esta sesión.
 
 ## Cambios de esta sesión
+- Reemplazado LICENSE, que contenía GPLv3, por el texto completo de GNU GPL versión 2 y registrado el identificador `GPL-2.0-only`.
 - Añadido `RESEARCH.md` con fuentes revisadas sobre el navegador integrado, NetSurf Wii/vWii, Android-WiiU (companion para PC, no Android en Wii U), Linux Wii U, Chromium NX y alternativas de motor/OS.
 - Actualizada la documentación compartida para indexar la investigación.
 - Añadido `ARCHITECTURE.md`: propuesta de pipeline WUT + NetSurf + LibNSFB, comparación SDL2/GX2, memoria, dual-screen, DNS/TLS y etapas con puertas de validación.
