@@ -44,34 +44,12 @@ if new_config not in config:
         raise SystemExit("Could not locate NetSurf HAVE_UTSNAME platform guard")
     config_path.write_text(config.replace(old_config, new_config, 1))
 
-log_path = source / "utils/log.c"
-log = log_path.read_text()
-marker = "static FILE *logfile;"
-shim = """static FILE *logfile;
-
-#if defined(__WIIU__) && !defined(HAVE_UTSNAME)
-/* WUT does not expose POSIX uname(); provide stable platform info for logs. */
-int uname(struct utsname *info)
-{
-    snprintf(info->sysname, sizeof(info->sysname), "Wii U");
-    snprintf(info->nodename, sizeof(info->nodename), "Nintendo Wii U");
-    snprintf(info->release, sizeof(info->release), "WUT");
-    snprintf(info->version, sizeof(info->version), "homebrew");
-    snprintf(info->machine, sizeof(info->machine), "PowerPC");
-    return 0;
-}
-#endif
-"""
-if "WUT does not expose POSIX uname" not in log:
-    if marker not in log:
-        raise SystemExit("Could not locate NetSurf log initialization for uname shim")
-    log_path.write_text(log.replace(marker, shim, 1))
 PY
 
 export PKG_CONFIG_LIBDIR="$PREFIX/lib/pkgconfig:$DEVKITPRO/portlibs/ppc/lib/pkgconfig:$DEVKITPRO/portlibs/wiiu/lib/pkgconfig"
 export PKG_CONFIG_PATH="$PKG_CONFIG_LIBDIR"
 export CFLAGS="-O2 -D__WIIU__ -DNO_IPV6 -I$PREFIX/include -I$DEVKITPRO/wut/include -I$DEVKITPRO/portlibs/ppc/include -I$DEVKITPRO/portlibs/wiiu/include"
-export LDFLAGS="-L$PREFIX/lib -L$DEVKITPRO/portlibs/ppc/lib -L$DEVKITPRO/portlibs/wiiu/lib"
+export LDFLAGS="-L$PREFIX/lib -L$DEVKITPRO/wut/lib -L$DEVKITPRO/portlibs/ppc/lib -L$DEVKITPRO/portlibs/wiiu/lib -lwut -lm"
 
 cat > "$SOURCE/Makefile.config" <<'CONFIG'
 override NETSURF_USE_DUKTAPE := NO
