@@ -17,3 +17,7 @@
 - Se documentan objetivo, decisiones, estado conocido y tareas pendientes.
 - Se aclara que la memoria compartida se basa en archivos versionados en GitHub, no en sincronización automática de memorias internas.
 - No se ha añadido código del navegador ni se afirma que exista una compilación funcional.
+
+## 2026-12-16 — Prototipo de interfaz
+- Añadido `prototipo/` con una interfaz SDL2 para TV y GamePad, sin NetSurf ni red.
+- Añadido el flujo de GitHub Actions para generar RPX y WUHB.

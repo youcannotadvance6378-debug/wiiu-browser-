@@ -2,6 +2,12 @@
 
 Última actualización: 2026-12-16.
 
+## Prototipo de interfaz (2026-12-16)
+- Añadidos `prototipo/` (SDL2: TV, GamePad, táctil, botones, teclado del sistema, páginas locales) y `.github/workflows/compilar.yml`.
+- Verificado: compila y dibuja en Linux con SDL2 2.30.0 (`gcc main.c $(pkg-config --cflags --libs sdl2)`).
+- Pendiente: confirmar la compilación Wii U en GitHub Actions y probar en hardware.
+- La cabecera de `prototipo/main.c` es GPL-2.0-only; `LICENSE` sigue siendo GPLv3 (NetSurf es GPL-2.0-only: revisar antes de integrarlo).
+
 ## Estado general
 **Análisis de viabilidad completado; implementación bloqueada por falta de terminal/check-out local accesible en esta sesión.** El repositorio de GitHub consultado tiene documentación y ahora incluye una propuesta de arquitectura, pero no hay código del navegador, RPX compilado ni prueba de Wii U confirmada.
 

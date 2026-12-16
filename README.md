@@ -4,6 +4,9 @@ Proyecto experimental para desarrollar un navegador web nativo para **Nintendo W
 
 > Estado: fase inicial de preparación del entorno. No hay todavía una compilación funcional confirmada ni un RPX probado en consola.
 
+## Prototipo de interfaz
+En [prototipo/](prototipo/README.md) hay un programa SDL2 para probar TV, GamePad, táctil y botones. No usa NetSurf ni carga internet. Se compila con GitHub Actions; todavía no se ha probado en consola.
+
 ## Objetivo
 Crear un navegador homebrew para Wii U con salida en TV y controles/interfaz adaptados al GamePad. La compatibilidad con sitios web modernos estará limitada por las capacidades del motor, las bibliotecas disponibles y el hardware de la consola.
 
