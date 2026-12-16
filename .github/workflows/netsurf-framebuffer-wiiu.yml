@@ -3,6 +3,7 @@ on:
   push:
     paths:
       - "netsurf/build-frontend-wiiu.sh"
+      - "netsurf/build-iconv-wiiu.sh"
       - ".github/workflows/netsurf-framebuffer-wiiu.yml"
   workflow_dispatch:
 jobs:
