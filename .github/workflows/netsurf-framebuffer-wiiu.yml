@@ -16,7 +16,7 @@ jobs:
           dkp-pacman -S --needed --noconfirm ppc-libexpat || dkp-pacman -Sy --needed --noconfirm ppc-libexpat
           if command -v apt-get >/dev/null 2>&1; then
             apt-get update
-            DEBIAN_FRONTEND=noninteractive apt-get install -y git make gcc flex bison gperf pkg-config
+            DEBIAN_FRONTEND=noninteractive apt-get install -y git make gcc flex bison gperf pkg-config libpng-dev
           fi
       - name: Cross-build NetSurf support libraries
         run: |
