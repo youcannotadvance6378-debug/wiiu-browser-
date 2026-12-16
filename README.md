@@ -2,10 +2,10 @@
 
 Proyecto experimental para desarrollar un navegador web nativo para **Nintendo Wii U**, utilizando **NetSurf** como motor de renderizado y **WUT/devkitPro** como base de desarrollo.
 
-> Estado: el prototipo SDL2 compila y el usuario confirma que arranca en una Wii U física; la interfaz táctil funciona. NetSurf aún no está integrado.
+> Estado: el prototipo SDL2 compila y el usuario confirma que arranca en una Wii U física; la interfaz táctil funciona. GitHub Actions ya compila las bibliotecas de soporte de NetSurf para PowerPC; el frontend todavía no está integrado.
 
 ## Prototipo de interfaz
-En [prototipo/](prototipo/README.md) hay un programa SDL2 para probar TV, GamePad, táctil, botones y páginas locales. No usa NetSurf ni carga páginas web. La compilación RPX está registrada en GitHub Actions; el usuario confirma arranque en Wii U física y funcionamiento táctil. NetSurf sigue pendiente.
+En [prototipo/](prototipo/README.md) hay un programa SDL2 para probar TV, GamePad, táctil, botones y páginas locales. No usa NetSurf ni carga páginas web. Hay una tarea de CI que cruza sus doce bibliotecas de soporte a PowerPC, aunque el motor aún no está enlazado al RPX. La compilación RPX está registrada en GitHub Actions; el usuario confirma arranque en Wii U física y funcionamiento táctil. NetSurf sigue pendiente.
 
 ## Objetivo
 Crear un navegador homebrew para Wii U con salida en TV y controles/interfaz adaptados al GamePad. La compatibilidad con sitios web modernos estará limitada por las capacidades del motor, las bibliotecas disponibles y el hardware de la consola.
