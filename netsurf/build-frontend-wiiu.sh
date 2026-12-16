@@ -28,7 +28,7 @@ fi
 
 export PKG_CONFIG_LIBDIR="$PREFIX/lib/pkgconfig:$DEVKITPRO/portlibs/ppc/lib/pkgconfig:$DEVKITPRO/portlibs/wiiu/lib/pkgconfig"
 export PKG_CONFIG_PATH="$PKG_CONFIG_LIBDIR"
-export CFLAGS="-O2 -D__WIIU__ -I$PREFIX/include -I$DEVKITPRO/wut/include -I$DEVKITPRO/portlibs/ppc/include -I$DEVKITPRO/portlibs/wiiu/include"
+export CFLAGS="-O2 -D__WIIU__ -DNO_IPV6 -I$PREFIX/include -I$DEVKITPRO/wut/include -I$DEVKITPRO/portlibs/ppc/include -I$DEVKITPRO/portlibs/wiiu/include"
 export LDFLAGS="-L$PREFIX/lib -L$DEVKITPRO/portlibs/ppc/lib -L$DEVKITPRO/portlibs/wiiu/lib"
 
 cat > "$SOURCE/Makefile.config" <<'CONFIG'
