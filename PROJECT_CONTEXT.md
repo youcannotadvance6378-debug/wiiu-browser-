@@ -18,7 +18,7 @@
 - Red: HTTP y HTTPS mediante una pila y TLS que realmente compilen para PowerPC/Wii U.
 
 ## Estado de arquitectura (2026-12-16)
-- Véase [ARCHITECTURE.md](ARCHITECTURE.md) para el estudio de alternativas y fases de portado.
+- Véase [ARCHITECTURE.md](ARCHITECTURE.md) para el estudio de alternativas y fases de portado.\n- Véase [RESEARCH.md](RESEARCH.md) para el navegador oficial/homebrew, proyectos de Linux/Android y sus límites; incluye fuentes verificadas a fecha de revisión.
 - Frontera recomendada: frontend NetSurf framebuffer/LibNSFB con proveedor Wii U por implementar; SDL2 vs GX2 sigue pendiente de prototipo y prueba de TV/DRC.
 - El port experimental netsurf-wii compila con tecnologías específicas de Wii (libogc/SDL 1.2/DOL) y solo es referencia; no es una base binaria para Aroma/WUT.
 - Este análisis solo se hizo contra el repositorio remoto. Sin terminal accesible no se verificó el checkout, toolchain, paquetes ni se generó código/compilación.
