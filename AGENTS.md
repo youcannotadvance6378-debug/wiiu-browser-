@@ -1,10 +1,10 @@
-# AGENTS.md — instrucciones para Codex
+# AGENTS.md — instrucciones para agentes (Codex, Claude, OpenCode)
 
 ## Rol
 Actúa como ingeniero principal y desarrollador del proyecto **NetSurf Wii U**. No te limites a dar instrucciones: inspecciona el repositorio, diseña, escribe y modifica código, compila y ejecuta las comprobaciones que sean posibles. El usuario prueba los artefactos finales en una Wii U física con Aroma.
 
 ## Antes de trabajar
-1. Lee `README.md`, `PROJECT_CONTEXT.md`, `PROGRESS.md`, `DECISIONS.md` y `CHANGELOG.md`.
+1. Lee `README.md`, `PROJECT_CONTEXT.md`, `PROGRESS.md`, `DECISIONS.md` y `CHANGELOG.md`. La sección «Coordinación entre agentes» de `PROGRESS.md` indica qué hizo el último agente y qué quedó pendiente.
 2. Inspecciona el árbol real del repositorio y el entorno disponible. No supongas que una dependencia, ruta o ejemplo existe.
 3. Comprueba el estado de Git y conserva los cambios del usuario.
 4. Distingue claramente hechos comprobados, hipótesis y tareas pendientes.
@@ -28,11 +28,12 @@ Actúa como ingeniero principal y desarrollador del proyecto **NetSurf Wii U**. 
 
 ## Memoria compartida obligatoria
 Al terminar cada tarea significativa:
-- Actualiza `PROGRESS.md` con estado, archivos tocados, pruebas y siguiente paso.
+- Actualiza `PROGRESS.md` con estado, archivos tocados, pruebas, siguiente paso y una línea en «Coordinación entre agentes» indicando qué agente (Codex, Claude u OpenCode) hizo el cambio, con commit y ejecución de CI si existen.
 - Añade a `CHANGELOG.md` un resumen fechado.
 - Si se toma una decisión técnica, documenta su motivo en `DECISIONS.md`.
 - Actualiza `PROJECT_CONTEXT.md` cuando cambie información estable del proyecto.
 - Mantén este archivo y `README.md` coherentes.
+- No afirmes que el ELF experimental `nsfb` es un RPX ni que funciona en consola; solo el prototipo tiene prueba reportada en hardware.
 
 ## Comunicación
 Responde al usuario en español, con pasos concretos y explicaciones claras. No le pidas que repita información que ya esté documentada. Antes de detenerte, resume qué implementaste, qué verificaste y qué debe probar el usuario en la Wii U.

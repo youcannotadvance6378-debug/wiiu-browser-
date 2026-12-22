@@ -39,3 +39,14 @@ El repositorio usa GNU GPL versión 2 únicamente (`GPL-2.0-only`), no GPL-2.0-o
 ## D-010 — Compilación de dependencias NetSurf
 **Estado:** comprobado en CI.
 Compilar las bibliotecas de soporte en un paso reproducible con WUT/devkitPPC y mantener sus revisiones fijadas. LibNSFB requiere detección explícita del endianness PowerPC porque el toolchain newlib no proporciona el encabezado glibc `<endian.h>`. La compilación exitosa de estas bibliotecas es solo una puerta previa; no acredita el frontend ni la integración gráfica.
+
+## D-011 — Enlace estático del frontend NetSurf para PowerPC
+**Estado:** aplicado y comprobado en CI (2026-12-22); revisar al integrar el RPX.
+- GNU libiconv se compila e instala **antes** que `libparserutils`: el `iconv.h` de GNU renombra `iconv_open`/`iconv`/`iconv_close` a `libiconv_*`, y `libparserutils` debe compilarse con esa cabecera para que el enlace con `-liconv` resuelva los símbolos. Por eso `build-deps-wiiu.sh` invoca `build-iconv-wiiu.sh` al inicio y el artefacto de soporte incluye `libiconv.a` y `libcharset.a`.
+- La regla de enlace de NetSurf coloca los objetos antes de `LDFLAGS` y las bibliotecas de características después; con archivos estáticos el orden importa. Se usa un envoltorio de `CC` que añade al final del enlace `wiiu-stubs.o`, `-liconv`, `-lbrotlidec`, `-lbrotlicommon`, `-lwut` y `-lm`, sin afectar a la compilación.
+- `netsurf/wiiu-stubs.c` define `alarm()` como no-op porque newlib/WUT no lo ofrece y `libmbedcrypto` (mbedTLS) lo referencia desde `mbedtls_set_alarm()`. Es una solución **solo para el enlace experimental**; antes de confiar en temporizadores de mbedTLS hay que revisarla.
+- El resultado es `nsfb`, un ELF32 big-endian PowerPC de diagnóstico. No es un RPX/WUHB, no usa el CRT de WUT (`_start` ausente) y no debe presentarse como navegador ejecutable en consola.
+
+## D-012 — Distinguir compilación de funcionamiento en consola
+**Estado:** vigente.
+Que GitHub Actions compile y enlace el frontend NetSurf no equivale a tener NetSurf en la Wii U. El único binario con prueba reportada en hardware sigue siendo el prototipo SDL2. Cualquier afirmación sobre renderizado, red/TLS o rendimiento en consola debe ir acompañada de artefacto identificado (hash), versión de Aroma y pasos de prueba. Hasta entonces, `PROGRESS.md` debe listar el frontend NetSurf como «compilado/enlazado en CI, no integrado».
