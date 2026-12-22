@@ -25,8 +25,8 @@
 ## Coordinación entre agentes
 Los documentos de esta raíz son la memoria compartida. Cada agente debe dejar aquí lo verificado y lo pendiente antes de detenerse.
 
-- **Codex (2026-12-16):** redactó `ARCHITECTURE.md` y `RESEARCH.md`; cambió la licencia a GPL-2.0-only; registró el prototipo y la prueba táctil; creó `build-deps-wiiu.sh`, `build-frontend-wiiu.sh`, el flujo framebuffer y los primeros intentos de libiconv. Dejó el frontend compilando todos sus módulos pero fallando en el enlace y en la instalación de libiconv.
-- **Claude (2026-12-16 y 2026-12-22):** ajustó el build de libiconv en varios commits (`f0a2633`, `8bf0fc4`, `a60502c`, `153f648`); el 2026-12-22 corrigió la instalación de `libiconv.a` (`45ee291`), pero el paso `make -C include install` seguía fallando (ejecución `51089922064`). Entró en cooldown después de ese commit.
+- **Codex (2026-12-16):** redactó `ARCHITECTURE.md` y `RESEARCH.md`; cambió la licencia a GPL-2.0-only; registró el prototipo y la prueba táctil; creó `build-deps-wiiu.sh`, `build-frontend-wiiu.sh`, el flujo framebuffer y los primeros intentos de libiconv (`f0a2633`, `8bf0fc4`, `a60502c`, `153f648`, 2026-12-16 23:34–23:40 UTC). Dejó el frontend compilando todos sus módulos pero fallando en el enlace y en la instalación de libiconv.
+- **Claude (2026-12-22):** único commit `45ee291`; corrigió la instalación de `libiconv.a` copiándola a mano, pero el paso `make -C include install` seguía fallando (ejecución `51089922064`). Entró en cooldown después de ese commit.
 - **OpenCode (2026-12-22):** terminó la instalación de `iconv.h` (`2d8a767`); corrigió una sobrescritura en el script Python que dejaba `HAVE_UTSNAME` activo (`b53bd02`); añadió `wiiu-stubs.c` y el envoltorio de enlace (`b43bc99`); instaló libiconv antes de libparserutils (`9dd9ef9`); sustituyó el comando ausente `file` por `powerpc-eabi-readelf` (`4359dd8`). Resultado: ambos flujos de NetSurf en verde.
 
 ## Pendiente (en orden recomendado)
