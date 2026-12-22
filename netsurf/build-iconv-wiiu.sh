@@ -31,17 +31,17 @@ cd "$SOURCE"
 make -C libcharset -j2 all install
 cp libcharset/include/localcharset.h include/localcharset.h
 make -C lib -j2 libiconv.la
-make -C include install
-# libiconv's lib/ directory has no install rule; install the static library
-# and make sure the generated public header reached the prefix.
+# libiconv 1.18 has no install rule in lib/ or include/; install the static
+# library and the configured public header explicitly.
 install -d "$PREFIX/lib" "$PREFIX/include"
 if [[ -f lib/.libs/libiconv.a ]]; then
   install -m 644 lib/.libs/libiconv.a "$PREFIX/lib/libiconv.a"
 else
   install -m 644 lib/libiconv.a "$PREFIX/lib/libiconv.a"
 fi
-if [[ ! -f "$PREFIX/include/iconv.h" ]]; then
-  make -C include iconv.h
+if [[ -f include/iconv.h.inst ]]; then
+  install -m 644 include/iconv.h.inst "$PREFIX/include/iconv.h"
+else
   install -m 644 include/iconv.h "$PREFIX/include/iconv.h"
 fi
 
