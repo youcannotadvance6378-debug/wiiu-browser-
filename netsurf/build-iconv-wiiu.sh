@@ -12,9 +12,25 @@ ARCHIVE="$WORK/libiconv-$VERSION.tar.gz"
 SOURCE="$WORK/libiconv-$VERSION"
 
 mkdir -p "$WORK" "$PREFIX"
-curl --fail --location --retry 3 \
-  "https://ftp.gnu.org/gnu/libiconv/libiconv-$VERSION.tar.gz" \
-  --output "$ARCHIVE"
+
+# build-deps-wiiu.sh runs this script first so libparserutils sees GNU
+# <iconv.h>; a later explicit invocation in the same job can skip rebuilding.
+if [[ -f "$PREFIX/lib/libiconv.a" && -f "$PREFIX/include/iconv.h" ]]; then
+  echo "GNU libiconv already installed in $PREFIX; skipping rebuild"
+  exit 0
+fi
+
+URL="https://ftp.gnu.org/gnu/libiconv/libiconv-$VERSION.tar.gz"
+if command -v curl >/dev/null 2>&1; then
+  curl --fail --location --retry 3 "$URL" --output "$ARCHIVE"
+else
+  python3 - "$URL" "$ARCHIVE" <<'PY'
+import sys
+import urllib.request
+
+urllib.request.urlretrieve(sys.argv[1], sys.argv[2])
+PY
+fi
 tar -xzf "$ARCHIVE" -C "$WORK"
 
 cd "$SOURCE"

@@ -46,6 +46,12 @@ fi
 
 export PKG_CONFIG_LIBDIR="$PREFIX/lib/pkgconfig:$DEVKITPRO/portlibs/ppc/lib/pkgconfig:$DEVKITPRO/portlibs/wiiu/lib/pkgconfig"
 export PKG_CONFIG_PATH="$PREFIX/lib/pkgconfig:$DEVKITPRO/portlibs/ppc/lib/pkgconfig:$DEVKITPRO/portlibs/wiiu/lib/pkgconfig"
+
+# GNU libiconv must be installed before libparserutils: its <iconv.h> maps
+# iconv_open/iconv/iconv_close to libiconv_* symbols, so libparserutils and
+# the final NetSurf link agree on which iconv implementation is used.
+bash "$ROOT/netsurf/build-iconv-wiiu.sh"
+
 export CFLAGS="-O2 -I$PREFIX/include -I$DEVKITPRO/portlibs/ppc/include -I$DEVKITPRO/portlibs/wiiu/include"
 export LDFLAGS="-L$PREFIX/lib -L$DEVKITPRO/portlibs/ppc/lib -L$DEVKITPRO/portlibs/wiiu/lib"
 
