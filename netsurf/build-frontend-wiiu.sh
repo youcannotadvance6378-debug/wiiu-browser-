@@ -42,7 +42,7 @@ new_config = """#define HAVE_UTSNAME
 if new_config not in config:
     if old_config not in config:
         raise SystemExit("Could not locate NetSurf HAVE_UTSNAME platform guard")
-    config_path.write_text(config.replace(old_config, new_config, 1))
+    config = config.replace(old_config, new_config, 1)
 
 old_fs = """#define HAVE_DIRFD
 #define HAVE_UNLINKAT
