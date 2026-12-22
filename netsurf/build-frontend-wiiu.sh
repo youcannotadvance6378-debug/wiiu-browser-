@@ -135,4 +135,9 @@ make -C "$SOURCE" \
   NETSURF_FB_RESPATH="$SOURCE/frontends/framebuffer/res" \
   -j2
 
-file "$SOURCE/nsfb"
+test -s "$SOURCE/nsfb"
+ls -l "$SOURCE/nsfb"
+"$HOST_TRIPLET-readelf" -h "$SOURCE/nsfb" | grep -E 'Class:|Data:|Type:|Machine:' || true
+if command -v file >/dev/null 2>&1; then
+  file "$SOURCE/nsfb"
+fi
