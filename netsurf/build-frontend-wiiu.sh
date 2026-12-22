@@ -80,7 +80,33 @@ PY
 export PKG_CONFIG_LIBDIR="$PREFIX/lib/pkgconfig:$DEVKITPRO/portlibs/ppc/lib/pkgconfig:$DEVKITPRO/portlibs/wiiu/lib/pkgconfig"
 export PKG_CONFIG_PATH="$PKG_CONFIG_LIBDIR"
 export CFLAGS="-O2 -D__WIIU__ -DNO_IPV6 -I$PREFIX/include -I$DEVKITPRO/wut/include -I$DEVKITPRO/portlibs/ppc/include -I$DEVKITPRO/portlibs/wiiu/include"
-export LDFLAGS="-L$PREFIX/lib -L$DEVKITPRO/wut/lib -L$DEVKITPRO/portlibs/ppc/lib -L$DEVKITPRO/portlibs/wiiu/lib -lwut -lbrotlidec -lm"
+export LDFLAGS="-L$PREFIX/lib -L$DEVKITPRO/wut/lib -L$DEVKITPRO/portlibs/ppc/lib -L$DEVKITPRO/portlibs/wiiu/lib"
+
+# newlib/WUT has no POSIX alarm(); mbedtls timing.o references it. Build the
+# stub separately so the cross-compiler does not need WUT headers for it.
+STUB_OBJ="$WORK/wiiu-stubs.o"
+"$HOST_TRIPLET-gcc" -O2 -c "$ROOT/netsurf/wiiu-stubs.c" -o "$STUB_OBJ"
+
+# NetSurf's link rule emits $(OBJECTS) before the environment LDFLAGS, and its
+# own feature libraries are appended after those. Static archives must follow
+# the objects that reference them, so append the Wii U/portlibs archives at
+# the end of link commands only (not during compilation or dependency scans).
+CC_WRAPPER="$WORK/wiiu-cc-wrapper.sh"
+cat > "$CC_WRAPPER" <<WRAPPER
+#!/usr/bin/env bash
+set -euo pipefail
+link=1
+for arg in "\$@"; do
+  case "\$arg" in
+    -c|-E|-S|-MM|-MMD) link=0 ;;
+  esac
+done
+if [[ \$link -eq 1 ]]; then
+  exec "$HOST_TRIPLET-gcc" "\$@" "$STUB_OBJ" -liconv -lbrotlidec -lbrotlicommon -lwut -lm
+fi
+exec "$HOST_TRIPLET-gcc" "\$@"
+WRAPPER
+chmod +x "$CC_WRAPPER"
 
 cat > "$SOURCE/Makefile.config" <<'CONFIG'
 override NETSURF_USE_DUKTAPE := NO
@@ -102,7 +128,7 @@ pkg-config --exists libcss || { echo "pkg-config cannot see libcss in $PKG_CONFI
 make -C "$SOURCE" \
   TARGET=framebuffer \
   BUILD="$BUILD_TRIPLET" \
-  CC="$HOST_TRIPLET-gcc" BUILD_CC=gcc \
+  CC="$CC_WRAPPER" BUILD_CC=gcc \
   PKG_CONFIG=pkg-config \
   NSSHARED="$NSSHARED" \
   NETSURF_FB_FONTLIB=internal \
